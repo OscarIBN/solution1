@@ -1,0 +1,327 @@
+{
+	"info": {
+		"_postman_id": "microservices-architecture-collection",
+		"name": "Microservices Architecture - Productos & Inventario",
+		"description": "Collection for testing Productos and Inventario microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Productos Service",
+			"item": [
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Laptop Gaming\",\n  \"precio\": 2000.00,\n  \"descripcion\": \"Laptop para gaming de alta gama\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url_productos}}/api/productos",
+							"host": [
+								"{{base_url_productos}}"
+							],
+							"path": [
+								"api",
+								"productos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_productos}}/api/productos/1",
+							"host": [
+								"{{base_url_productos}}"
+							],
+							"path": [
+								"api",
+								"productos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_productos}}/api/productos",
+							"host": [
+								"{{base_url_productos}}"
+							],
+							"path": [
+								"api",
+								"productos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_productos}}/actuator/health",
+							"host": [
+								"{{base_url_productos}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Inventario Service",
+			"item": [
+				{
+					"name": "Get Inventory by Product ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/1",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Inventory Quantity",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/1?cantidad=10",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"1"
+							],
+							"query": [
+								{
+									"key": "cantidad",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Process Purchase",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productoId\": 1,\n  \"cantidad\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/comprar",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"comprar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/actuator/health",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Complete Purchase Flow",
+			"item": [
+				{
+					"name": "1. Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Smartphone\",\n  \"precio\": 800.00,\n  \"descripcion\": \"Smartphone Android\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url_productos}}/api/productos",
+							"host": [
+								"{{base_url_productos}}"
+							],
+							"path": [
+								"api",
+								"productos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Update Inventory",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/1?cantidad=5",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"1"
+							],
+							"query": [
+								{
+									"key": "cantidad",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Check Inventory",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/1",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Process Purchase",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productoId\": 1,\n  \"cantidad\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/comprar",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"comprar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. Verify Inventory After Purchase",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_inventario}}/api/inventario/1",
+							"host": [
+								"{{base_url_inventario}}"
+							],
+							"path": [
+								"api",
+								"inventario",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url_productos",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "base_url_inventario",
+			"value": "http://localhost:8082",
+			"type": "string"
+		}
+	]
+}
