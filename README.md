@@ -451,5 +451,4 @@ Este proyecto demuestra una implementación robusta de microservicios con Spring
 
 ## Contacto
 
-Desarrollado por LinkTIC
-Email: contacto@linktic.com
+Desarrollado por Ingeniero. Oscar B.
